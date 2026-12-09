@@ -188,7 +188,7 @@ paths:
         "403":
           $ref: "#/components/responses/PermissionError"
         default:
-          $ref: "#/components/responses/MoodleError"
+          $ref: "#/components/responses/MoodleErrorResponse"
 
   /lib/ajax/service.php:
     post:
@@ -276,7 +276,7 @@ paths:
         "403":
           $ref: "#/components/responses/PermissionError"
         default:
-          $ref: "#/components/responses/MoodleError"
+          $ref: "#/components/responses/MoodleErrorResponse"
 
 components:
   schemas:
@@ -682,6 +682,17 @@ components:
             exception: required_capability_exception
             errorcode: nopermissions
             message: You do not have permission to do this.
+
+    MoodleErrorResponse:
+      description: Error general devuelto por Moodle.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/MoodleError"
+          example:
+            exception: moodle_exception
+            errorcode: error
+            message: Moodle error
 
 x-moodle-services:
   local_chuspasocial_get_posts:
