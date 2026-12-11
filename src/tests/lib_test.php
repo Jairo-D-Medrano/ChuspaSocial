@@ -2,7 +2,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-require_once($CFG->dirroot . '/local/chuspasocial/lib.php');
+require_once(__DIR__ . '/../lib.php');
 
 class local_chuspasocial_lib_test extends \advanced_testcase {
 
