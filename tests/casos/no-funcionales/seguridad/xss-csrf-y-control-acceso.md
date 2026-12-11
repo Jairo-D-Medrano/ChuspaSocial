@@ -53,6 +53,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 ## 3. Casos de prueba
 
 ### SOC-SEC-01 — Script en una publicación
+
 - **Tipo:** Inválido
 - **Escenario:** XSS almacenado en el muro del curso.
 - **Datos de entrada:** `SEC01 <script>alert(1)</script>`.
@@ -63,6 +64,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 - **Resultado esperado:** No aparece ninguna alerta y el DOM de la publicación no contiene un `<script>` ejecutable.
 
 ### SOC-SEC-02 — Imagen con onerror en una publicación
+
 - **Tipo:** Inválido
 - **Escenario:** XSS por atributo de evento.
 - **Datos de entrada:** `SEC02 <img src=x onerror=alert(2)>`.
@@ -72,6 +74,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 - **Resultado esperado:** Sin alerta; el atributo `onerror` fue eliminado o escapado.
 
 ### SOC-SEC-03 — Payloads en comentarios
+
 - **Tipo:** Inválido
 - **Escenario:** XSS mediante `local_chuspasocial_add_comment`.
 - **Datos de entrada:** `postid: P1`; `content`: X1 y luego X2.
@@ -82,6 +85,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 - **Resultado esperado:** Se guarda como texto plano (`contentformat` de texto plano) y no se ejecuta en ninguna pantalla donde se muestre.
 
 ### SOC-SEC-04 — Payloads en tags
+
 - **Tipo:** Inválido
 - **Escenario:** XSS en etiquetas al editar una publicación.
 - **Datos de entrada:** Tags X1 y X2.
@@ -92,6 +96,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 - **Resultado esperado:** Los caracteres HTML se eliminan o escapan; no hay alertas.
 
 ### SOC-SEC-05 — Payloads en el título de un libro
+
 - **Tipo:** Inválido
 - **Escenario:** XSS en anuncios.
 - **Datos de entrada:** Títulos `SEC05 X1` y `SEC05 X2` (con los payloads completos), autor `Prueba`, precio `50`, curso SEC-A.
@@ -101,6 +106,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 - **Resultado esperado:** El título se muestra limpio o escapado en todas las vistas, sin alertas.
 
 ### SOC-SEC-06 — Caracteres especiales legítimos
+
 - **Tipo:** Borde
 - **Escenario:** El saneamiento no rompe texto válido.
 - **Datos de entrada:** Título `C < D & "E"`.
@@ -110,6 +116,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 - **Resultado esperado:** No hay HTML interpretado ni doble escape visible; registrar si el filtro recorta el texto.
 
 ### SOC-SEC-07 — Formulario sin sesskey válida
+
 - **Tipo:** Inválido
 - **Escenario:** CSRF en el formulario de publicación.
 - **Datos de entrada:** `sesskey=abc123` y, en otro intento, campo eliminado.
@@ -120,6 +127,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 - **Resultado esperado:** `SEC07` no se crea en ninguno de los dos intentos.
 
 ### SOC-SEC-08 — AJAX sin sesskey o con sesskey inválida
+
 - **Tipo:** Inválido
 - **Escenario:** CSRF en `toggle_reaction`.
 - **Datos de entrada:** URL con `?sesskey=abc123` y sin parámetro.
@@ -131,6 +139,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 - **Resultado esperado:** Ambas peticiones devuelven error de sesskey o parámetro faltante y no cambia ningún registro.
 
 ### SOC-SEC-09 — Marcar vendido sin sesskey válida
+
 - **Tipo:** Inválido
 - **Escenario:** CSRF en `listing.php`.
 - **Datos de entrada:** `listing.php?id=L1`, `sesskey=abc123`.
@@ -140,6 +149,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 - **Resultado esperado:** Error de sesskey; el anuncio sigue disponible.
 
 ### SOC-SEC-10 — Ocultar contenido sin sesskey
+
 - **Tipo:** Inválido
 - **Escenario:** CSRF en moderación.
 - **Datos de entrada:** `moderation.php?hide=R1` y `moderation.php?hide=R1&sesskey=abc123`.
@@ -149,6 +159,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 - **Resultado esperado:** Error en ambos casos; la publicación no se oculta.
 
 ### SOC-SEC-11 — Acceso directo a moderación
+
 - **Tipo:** Inválido
 - **Escenario:** Roles sin permiso.
 - **Datos de entrada:** `moderation.php` con sec_est1, sec_docente, invitado y sin sesión.
@@ -157,6 +168,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 - **Resultado esperado:** Se deniega el permiso o se redirige al inicio de sesión; no se muestran reportes.
 
 ### SOC-SEC-12 — Moderación autorizada
+
 - **Tipo:** Válido
 - **Escenario:** El administrador oculta un contenido reportado.
 - **Datos de entrada:** Reporte `R1`, botón «Ocultar contenido».
@@ -167,6 +179,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 - **Resultado esperado:** El reporte aparece, se resuelve y `SEC-POST-A` deja de verse. Si no aparece o hay error SQL, registrar Falla.
 
 ### SOC-SEC-13 — IDOR al editar una publicación
+
 - **Tipo:** Inválido
 - **Escenario:** Cambiar el ID en la URL.
 - **Datos de entrada:** `post_edit.php?id=P1` con sec_est2 y sec_docente.
@@ -175,6 +188,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 - **Resultado esperado:** Acceso denegado; no se muestra el formulario ni el contenido.
 
 ### SOC-SEC-14 — IDOR al editar un anuncio
+
 - **Tipo:** Inválido
 - **Escenario:** Anuncio ajeno.
 - **Datos de entrada:** `listing_edit.php?id=L1` con sec_est2.
@@ -184,6 +198,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 - **Resultado esperado:** Error de permisos; el anuncio no cambia.
 
 ### SOC-SEC-15 — Acceso a un curso ajeno
+
 - **Tipo:** Inválido
 - **Escenario:** Estudiante no inscrito.
 - **Datos de entrada:** sec_est2; `course.php?id=C1`; `get_posts` con `courseid: C1`; `add_comment` con `postid: P1`.
@@ -193,6 +208,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 - **Resultado esperado:** Las tres operaciones se rechazan y no se exponen datos de SEC-A.
 
 ### SOC-SEC-16 — Anuncio oculto por URL directa
+
 - **Tipo:** Borde
 - **Escenario:** Contenido moderado accesible por ID.
 - **Datos de entrada:** `listing.php?id=L1` con `hidden = 1`.
