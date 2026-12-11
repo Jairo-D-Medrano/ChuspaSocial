@@ -28,7 +28,7 @@ Verificar que el plugin escape el contenido de usuarios, exija `sesskey` en las 
 - Marketplace activado. Chrome o Edge con DevTools.
 
 | Cuenta | Rol | Curso |
-|---|---|---|
+| --- | --- | --- |
 | admin | Administrador | — |
 | sec_docente | Docente | SEC-A |
 | sec_est1 | Estudiante | SEC-A |
@@ -223,7 +223,7 @@ echo $DB->insert_record('local_chuspasocial_report', (object) [
 Datos de la ejecución: sistema operativo, versiones de PHP, Moodle, base de datos y navegador, y commit SHA probado.
 
 | ID | Resultado real | Estado (Pasa/Falla/Bloqueado) | Evidencia | Bug (#) |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | SOC-SEC-01 | | | | |
 | SOC-SEC-02 | | | | |
 | SOC-SEC-03 | | | | |
