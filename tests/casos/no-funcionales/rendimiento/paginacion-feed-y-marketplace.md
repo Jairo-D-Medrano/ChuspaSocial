@@ -32,7 +32,7 @@ Verificar que la paginación de 20 elementos del muro general y del marketplace 
 **Cuentas** (contraseña de las cuentas creadas por el script: `Perf1234!`):
 
 | Cuenta | Rol | Curso |
-|---|---|---|
+| --- | --- | --- |
 | admin | Administrador, autor de los datos | — |
 | perf_docente | Docente | PERF-A |
 | perf_est1 | Estudiante | PERF-A |
@@ -108,6 +108,7 @@ require(['core/ajax'], ajax => ajax.call([{
 ## 3. Casos de prueba
 
 ### SOC-PERF-01 — Primera página del muro con 46 publicaciones
+
 - **Tipo:** Válido
 - **Escenario:** Carga inicial del muro.
 - **Datos de entrada:** perf_est1, `/local/chuspasocial/index.php`.
@@ -118,6 +119,7 @@ require(['core/ajax'], ajax => ajax.call([{
 - **Resultado esperado:** 20 publicaciones, de PERF-POST-46 a PERF-POST-27, sin errores.
 
 ### SOC-PERF-02 — Páginas 0, 1 y 2 del muro
+
 - **Tipo:** Válido
 - **Escenario:** Navegación sin duplicados ni saltos.
 - **Datos de entrada:** `index.php?page=0`, `?page=1`, `?page=2`.
@@ -128,6 +130,7 @@ require(['core/ajax'], ajax => ajax.call([{
 - **Resultado esperado:** 20 (46–27), 20 (26–07) y 6 (06–01): 46 únicos, sin faltantes.
 
 ### SOC-PERF-03 — Páginas del servicio AJAX
+
 - **Tipo:** Válido
 - **Escenario:** `get_posts` respeta la paginación.
 - **Datos de entrada:** `page` 0, 1 y 2; `perpage: 20`.
@@ -137,6 +140,7 @@ require(['core/ajax'], ajax => ajax.call([{
 - **Resultado esperado:** 20, 20 y 6 elementos sin repetidos; cada petición ≤ 2 s.
 
 ### SOC-PERF-04 — Página fuera de rango
+
 - **Tipo:** Borde
 - **Escenario:** Solicitar una página sin datos.
 - **Datos de entrada:** AJAX `page: 3` y `index.php?page=999`.
@@ -146,6 +150,7 @@ require(['core/ajax'], ajax => ajax.call([{
 - **Resultado esperado:** AJAX devuelve `posts` vacío; la página muestra «Aún no hay publicaciones», sin errores.
 
 ### SOC-PERF-05 — Valores inválidos en AJAX
+
 - **Tipo:** Inválido
 - **Escenario:** Parámetros fuera de los límites.
 - **Datos de entrada:** (`page: -1`, `perpage: 20`), (`page: 0`, `perpage: 0`) y (`page: 0`, `perpage: 51`).
@@ -155,6 +160,7 @@ require(['core/ajax'], ajax => ajax.call([{
 - **Resultado esperado:** Las tres se rechazan con `invalidparameter`, sin datos ni detalles SQL.
 
 ### SOC-PERF-06 — Marketplace, páginas 0, 1 y 2
+
 - **Tipo:** Válido
 - **Escenario:** Navegación en «Mis cursos» con 46 anuncios.
 - **Datos de entrada:** perf_est1, `marketplace.php?tab=courses`.
@@ -165,6 +171,7 @@ require(['core/ajax'], ajax => ajax.call([{
 - **Resultado esperado:** 20 (46–27), 20 (26–07) y 6 (06–01) sin duplicados; en la última no hay «Siguiente»; «Anterior» vuelve a 26–07.
 
 ### SOC-PERF-07 — Estudiante de otro curso
+
 - **Tipo:** Borde
 - **Escenario:** Marketplace sin anuncios vinculados a sus cursos.
 - **Datos de entrada:** perf_est2, `marketplace.php?tab=courses&page=0`.
@@ -174,6 +181,7 @@ require(['core/ajax'], ajax => ajax.call([{
 - **Resultado esperado:** Mensaje de que no hay libros; sin anuncios de PERF-A ni botones de paginación.
 
 ### SOC-PERF-08 — Búsquedas repetidas y paginadas
+
 - **Tipo:** Válido
 - **Escenario:** Estabilidad al repetir una búsqueda.
 - **Datos de entrada:** `marketplace.php?tab=search&search=PERF-LIBRO&page=0`, luego páginas 1 y 2.
@@ -184,6 +192,7 @@ require(['core/ajax'], ajax => ajax.call([{
 - **Resultado esperado:** Mismos resultados y orden en las 10 cargas; ninguna supera 2 s; el término se conserva al paginar; 20, 20 y 6 resultados.
 
 ### SOC-PERF-09 — Búsquedas especiales
+
 - **Tipo:** Inválido
 - **Escenario:** Entradas vacías o maliciosas.
 - **Datos de entrada:** `search=` vacío, `%`, `_`, `' OR '1'='1` y `NOEXISTE-999`.
@@ -193,6 +202,7 @@ require(['core/ajax'], ajax => ajax.call([{
 - **Resultado esperado:** Vacío pide buscar libros; los demás no devuelven anuncios (los comodines se tratan como texto). Sin errores SQL y ≤ 2 s.
 
 ### SOC-PERF-10 — Parámetro `page` manipulado
+
 - **Tipo:** Inválido
 - **Escenario:** Valores no válidos en la URL.
 - **Datos de entrada:** `page=-1` y `page=abc` en `index.php` y en `marketplace.php?tab=courses`.
@@ -202,6 +212,7 @@ require(['core/ajax'], ajax => ajax.call([{
 - **Resultado esperado:** Se muestra la primera página, sin errores ni trazas.
 
 ### SOC-PERF-11 — Tiempos de carga en Network
+
 - **Tipo:** Válido
 - **Escenario:** Comparar primera y última página.
 - **Datos de entrada:** `index.php?page=0`, `index.php?page=2`, `marketplace.php?tab=courses&page=0` y `&page=2`.
@@ -211,6 +222,7 @@ require(['core/ajax'], ajax => ajax.call([{
 - **Resultado esperado:** Todas cumplen documento ≤ 2 s y `Load` ≤ 4 s.
 
 ### SOC-PERF-12 — Publicación con imágenes pesadas
+
 - **Tipo:** Borde
 - **Escenario:** Imágenes grandes en el muro.
 - **Datos de entrada:** admin; 4 copias de `perf-pesada.png` con nombres `p1.png` a `p4.png` en PERF-POST-46.
@@ -221,6 +233,7 @@ require(['core/ajax'], ajax => ajax.call([{
 - **Resultado esperado:** Las 4 se ven sin desbordar la tarjeta, tienen `loading="lazy"`, responden HTTP 200 y el texto es utilizable antes de terminar su descarga.
 
 ### SOC-PERF-13 — Anuncio con fotos pesadas
+
 - **Tipo:** Borde
 - **Escenario:** Fotos grandes en el detalle de un anuncio.
 - **Datos de entrada:** admin; 3 copias de la imagen en PERF-LIBRO-46.
@@ -231,6 +244,7 @@ require(['core/ajax'], ajax => ajax.call([{
 - **Resultado esperado:** El detalle muestra las 3 fotos (HTTP 200); la rejilla no descarga las fotos y mantiene documento ≤ 2 s.
 
 ### SOC-PERF-14 — Acceso como invitado
+
 - **Tipo:** Inválido
 - **Escenario:** Invitado intenta paginar.
 - **Datos de entrada:** `index.php?page=1` y `marketplace.php?page=1`.
@@ -244,7 +258,7 @@ require(['core/ajax'], ajax => ajax.call([{
 Datos de la ejecución: sistema operativo, versiones de PHP, Moodle, base de datos y navegador, y commit SHA probado.
 
 | ID | Resultado real | Estado (Pasa/Falla/Bloqueado) | Evidencia | Bug (#) |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | SOC-PERF-01 | | | | |
 | SOC-PERF-02 | | | | |
 | SOC-PERF-03 | | | | |
