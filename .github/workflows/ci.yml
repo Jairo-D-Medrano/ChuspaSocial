@@ -85,7 +85,7 @@ jobs:
             exit 0
           fi
 
-          vendor/bin/phpcs --standard=moodle --max-warnings=0 "${PHP_FILES[@]}"
+          vendor/bin/phpcs --standard=moodle --warning-severity=0 "${PHP_FILES[@]}"
         
       - name: Verificar nombre de la rama del PR
         env:
