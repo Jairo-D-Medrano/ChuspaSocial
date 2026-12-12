@@ -22,6 +22,7 @@ el comportamiento vigente en `dev`.
 - Intento de editar una publicación ajena por URL directa (otro usuario del curso, usuario de otro curso e invitado).
 - Validación de contenido vacío, solo espacios y contenido de más de 2000 caracteres.
 - Eliminación por el autor y por un moderador, y verificación de que la publicación desaparece del muro.
+- Intento de eliminar una publicación ajena por URL directa.
 - Ocultación por un moderador de una publicación reportada desde **Moderación** (`/local/chuspasocial/moderation.php`).
 
 ### 1.4. Fuera del alcance
@@ -33,9 +34,10 @@ el comportamiento vigente en `dev`.
 ### 1.5. Limitación conocida en `dev`
 
 `post_service::delete_post()` existe, pero en `dev` ninguna pantalla, servicio web ni módulo JavaScript lo invoca: no
-hay botón ni acción de **Eliminar publicación** en la interfaz. Los casos SOC-EDIT-13 y SOC-EDIT-14 describen el
-resultado esperado por el issue y, mientras esa acción no exista, se espera registrarlos como **Bloqueado** y abrir el
-bug correspondiente. La moderación sí permite **ocultar** contenido reportado (SOC-EDIT-15).
+hay botón ni acción de **Eliminar publicación** en la interfaz, ni una ruta para eliminar por URL. Los casos
+SOC-EDIT-13, SOC-EDIT-14 y SOC-EDIT-16 describen el resultado esperado por el issue y, mientras esa acción no exista,
+se espera registrarlos como **Bloqueado** y abrir el bug correspondiente. La moderación sí permite **ocultar**
+contenido reportado (SOC-EDIT-15).
 
 ## 2. Entorno y precondiciones
 
@@ -402,6 +404,32 @@ acción **Eliminar publicación** en la interfaz (ver 1.5): registrar el caso co
 En el paso 4, Moodle muestra la notificación `Cambios guardados` y el reporte deja de estar en **Reportes abiertos**.
 En el paso 5, la publicación ya no aparece en el muro de `CURSO_SOC_A`.
 
+### SOC-EDIT-16. Eliminar una publicación ajena por URL directa
+
+**Tipo:** Inválido.
+
+**Escenario:** un usuario que ve la publicación, pero no es su autor ni moderador, intenta eliminarla armando la URL.
+
+**Datos de entrada concretos:**
+
+- Usuario: `docente_soc` (inscrito en `CURSO_SOC_A`, sin `local/chuspasocial:moderate`).
+- Publicación: `ID_POST_BORRAR_AUTOR` (`Publicación para eliminar por el autor`), cuyo autor es `estudiante_soc1`.
+- Ruta: `/local/chuspasocial/post_delete.php?id=ID_POST_BORRAR_AUTOR` (sigue el formato de `post_edit.php`; si al
+  ejecutar el caso la eliminación usa otra ruta, usar esa).
+
+**Pasos de ejecución:**
+
+1. Iniciar sesión con `docente_soc`.
+2. Abrir la ruta de los datos de entrada.
+3. Abrir el muro de `CURSO_SOC_A` con `docente_soc` y con `estudiante_soc1`.
+
+**Resultado esperado verificable:**
+En el paso 2, Moodle muestra un error de permisos (`nopermissions`) que menciona `delete this post`, el mismo que
+lanza `post_service::delete_post()` cuando quien elimina no es el autor ni moderador. En el paso 3, la publicación
+`Publicación para eliminar por el autor` sigue visible para ambos usuarios, con sus comentarios y reacciones. En `dev`
+no existe ninguna ruta de eliminación (ver 1.5): si el paso 2 devuelve una página de archivo no encontrado, comprobar
+igualmente el paso 3, registrar el caso como **Bloqueado** y abrir el bug.
+
 ## 4. Plantilla de registro de resultados
 
 Completar esta tabla durante la ejecución de las pruebas manuales. No registrar resultados como aprobados sin haber
@@ -424,6 +452,7 @@ ejecutado el caso y obtenido evidencia.
 | SOC-EDIT-13 | | | | |
 | SOC-EDIT-14 | | | | |
 | SOC-EDIT-15 | | | | |
+| SOC-EDIT-16 | | | | |
 
 **Nota:** la ejecución de estos casos debe realizarse después de que este documento sea fusionado en `dev` y por una
 persona distinta al autor de la planificación.
